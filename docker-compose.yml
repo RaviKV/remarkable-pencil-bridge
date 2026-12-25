@@ -1,0 +1,19 @@
+# Home network only: never expose this port to the internet.
+services:
+  pencil-bridge:
+    build: .
+    container_name: pencil-bridge
+    restart: unless-stopped
+    environment:
+      BRIDGE_LABEL: "iPad"      # notebooks ending in " (iPad)" can be written to
+    ports:
+      - "0.0.0.0:8095:8095"
+    volumes:
+      - bridge-data:/data       # login token, PIN and notebook backups
+    mem_limit: 384m
+    pids_limit: 100
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  bridge-data:
